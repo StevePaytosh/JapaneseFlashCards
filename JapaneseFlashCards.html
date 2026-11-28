@@ -24,48 +24,41 @@
 <body>
 <div class="s">
 <div id="title">Japanese Flash Cards</div>
-<p>
-<br>  
-	<div id="out" data-bind="visible: QuestionViewModel.DisplayCard()">
-		<div id="counter" data-bind="text: QuestionViewModel.QuestionCounter()"></div>
-		<div id="category" data-bind="text:QuestionViewModel.category()"></div>
-		<div id="question-header" class="header">Q</div>
-		<div id="question" class="information" data-bind="text:QuestionViewModel.question(), visible: QuestionViewModel.DisplayQuestion()"></div>
-		<div id="answer-header" class="header" >A</div>
-		<div id="answer" class="information" data-bind="text:QuestionViewModel.answer(), visible: QuestionViewModel.DisplayAnswer()"></div>
-		<div id="question-addon" class="addon" data-bind="text:QuestionViewModel.conjugate(), visible: QuestionViewModel.DisplayConjugateQ()"> </div>
-		<div id="answer-addon" class="addon" data-bind="text:QuestionViewModel.conjugate(), visible: QuestionViewModel.DisplayConjugateA()"></div>
-	</div>
+<div class="page-layout">
+	<aside id="options">
+		<h1>Options</h1>
+		<div id="optionControls">
+			<p><input type="checkbox" value="Category" data-bind="checked:QuestionViewModel.chkCategory, event: { change: checkBoxChangeOptions() }"/>Show Category</p>
+			<p><input type="checkbox" value="Romanji" data-bind="checked:QuestionViewModel.chkConjugate, event: { change: checkBoxChangeOptions() }"/>Show Romanji</p>
+			<p><input type="checkbox" value="RepeatQuestions" data-bind="checked:QuestionViewModel.chkRepeatQuestions, event: { change: checkBoxChangeOptions() }"/>Repeat Question</p>
+			<p><input type="checkbox" value="JapaneseToEnglish" data-bind="checked:QuestionViewModel.chkJapaneseToEnglish, event: { change: checkBoxChangeOptions() }, enable: true;"/>Japanese To English Questions</p>
+			<p><input type="checkbox" value="RandomNumber" data-bind="checked:QuestionViewModel.chkRandomNumber, event: { change: toggleRandomNumber() }, enable: true;"/>Random Number</p>
+		</div>
+		<input type="file" id="fileInput" name="files[]" />
+		<p><button id="run" data-bind="click:processFile, visible: true, enable: QuestionViewModel.EnableFileLoadedQuestions()">Load JSON File</button></p>
+		<div id="categories" data-bind="foreach:QuestionViewModel.Categories">
+			<p><input type="checkbox" value="name" data-bind="value:name, checked:selected, event: {change: checkBoxChangePreloadedQuestion}" /><span data-bind="text:name"/></p>
+		</div>
+	</aside>
 
-<div id="centerButtons" data-bind="visible:QuestionViewModel.ShowCenterButtons()">
-<button class="centerButton" type="text" id="Next" data-bind="click:GetNext, visible:QuestionViewModel.ShowNextButton(),enable: QuestionViewModel.EnableNextButton()">Next</button><br>
-<button class="centerButton" type="text" id="Reload" data-bind="click:ReloadQuestions, visible:QuestionViewModel.ShowReloadButton()">Reload Questions</button><br>
-<button class="centerButton" type="text" id="Reset" data-bind="click:ResetQuestions, visible:false;">Reset</button><br>
+	<main id="mainContent">
+		<div id="out" data-bind="visible: QuestionViewModel.DisplayCard()">
+			<div id="counter" data-bind="text: QuestionViewModel.QuestionCounter()"></div>
+			<div id="category" data-bind="text:QuestionViewModel.category()"></div>
+			<div id="question-header" class="header">Q</div>
+			<div id="question" class="information" data-bind="text:QuestionViewModel.question(), visible: QuestionViewModel.DisplayQuestion()"></div>
+			<div id="answer-header" class="header" >A</div>
+			<div id="answer" class="information" data-bind="text:QuestionViewModel.answer(), visible: QuestionViewModel.DisplayAnswer()"></div>
+			<div id="question-addon" class="addon" data-bind="text:QuestionViewModel.conjugate(), visible: QuestionViewModel.DisplayConjugateQ()"> </div>
+			<div id="answer-addon" class="addon" data-bind="text:QuestionViewModel.conjugate(), visible: QuestionViewModel.DisplayConjugateA()"></div>
+		</div>
+
+		<div id="centerButtons" data-bind="visible:QuestionViewModel.ShowCenterButtons()">
+			<button class="centerButton" type="text" id="Next" data-bind="click:GetNext, visible:QuestionViewModel.ShowNextButton(),enable: QuestionViewModel.EnableNextButton()">Next</button><br>
+			<button class="centerButton" type="text" id="Reload" data-bind="click:ReloadQuestions, visible:QuestionViewModel.ShowReloadButton()">Reload Questions</button><br>
+			<button class="centerButton" type="text" id="Reset" data-bind="click:ResetQuestions, visible:false;">Reset</button><br>
+		</div>
+	</main>
 </div>
-  <p>
-   
- <div style="margin-left:25vw;">
-      <h1>Options </h1>
-      
-    <div style="float:left; width:auto; display:table-cell;">
-        <p><input type="checkbox" value="Category" data-bind="checked:QuestionViewModel.chkCategory, event: { change: checkBoxChangeOptions() }"/>Show Category</p>
-      <p><input type="checkbox" value="Romanji" data-bind="checked:QuestionViewModel.chkConjugate, event: { change: checkBoxChangeOptions() }"/>Show Romanji</p>
-      <p><input type="checkbox" value="RepeatQuestions" data-bind="checked:QuestionViewModel.chkRepeatQuestions, event: { change: checkBoxChangeOptions() }"/>Repeat Question</p>
-     <p><input type="checkbox" value="JapaneseToEnglish" data-bind="checked:QuestionViewModel.chkJapaneseToEnglish, event: { change: checkBoxChangeOptions() }, enable: true;"/>Japanese To English Questions</p>
-        <p><input type="checkbox" value="RandomNumber" data-bind="checked:QuestionViewModel.chkRandomNumber, event: { change: toggleRandomNumber() }, enable: true;"/>Random Number</p>
-   </div>
-		<input type="file" id="fileInput" name="files[]"  /> <p>
-		<button id="run" data-bind="click:processFile, visible: true, enable: QuestionViewModel.EnableFileLoadedQuestions()">Load JSON File</button><br> 
-	</div>
-   
-	
-   <div style="margin-left:auto; display:table-cell;">
-   <div style="margin-left:auto; display:table-cell;" data-bind="foreach:QuestionViewModel.Categories">
-	 <p><input type="checkbox" value="name" data-bind="value:name, checked:selected, event: {change: checkBoxChangePreloadedQuestion}" /><span data-bind="text:name"/></p>
-	</div>
-
-	</div>
-   </div>
-  </div>
- </div>
+</div>
 </body>
